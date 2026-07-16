@@ -256,14 +256,21 @@ html, body {
 
 <script>
 function updateTime(){
-    const d=new Date();
-    const m=String(d.getMonth()+1).padStart(2,'0');
-    const day=String(d.getDate()).padStart(2,'0');
-    const h=String(d.getHours()).padStart(2,'0');
-    const min=String(d.getMinutes()).padStart(2,'0');
-    const s=String(d.getSeconds()).padStart(2,'0');
-    document.getElementById('time').innerText = `${m}/${day} ${h}:${min}:${s}`;
+    const d = new Date();
+
+    // 西元轉民國
+    const y = d.getFullYear() - 1911;
+
+    const m = String(d.getMonth() + 1).padStart(2,'0');
+    const day = String(d.getDate()).padStart(2,'0');
+    const h = String(d.getHours()).padStart(2,'0');
+    const min = String(d.getMinutes()).padStart(2,'0');
+    const s = String(d.getSeconds()).padStart(2,'0');
+
+    document.getElementById('time').innerText = 
+        `${y}/${m}/${day} ${h}:${min}:${s}`;
 }
+
 setInterval(updateTime, 1000);
 updateTime();
 
